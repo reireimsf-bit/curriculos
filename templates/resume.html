@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Currículo - {{NAME}}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb; /* Blue-600 */
+            --secondary-color: #1e293b; /* Slate-800 */
+            --text-color: #334155; /* Slate-700 */
+            --light-text: #64748b; /* Slate-500 */
+            --bg-color: #f8fafc; /* Slate-50 */
+            --border-color: #e2e8f0; /* Slate-200 */
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text-color);
+            background-color: #ffffff;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: var(--bg-color);
+            padding: 40px;
+            border-bottom: 5px solid var(--primary-color);
+            margin-bottom: 45px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: var(--secondary-color);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .contact-item svg {
+            color: var(--primary-color);
+        }
+
+        /* Sections */
+        .section {
+            display: flex;
+            margin-bottom: 45px;
+            padding: 0 40px;
+        }
+
+        .section-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background-color: #eff6ff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 25px;
+            color: var(--primary-color);
+        }
+        
+        .section-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .section-content {
+            flex-grow: 1;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .objective-text {
+            font-size: 15px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        /* Timeline for Experience / Education */
+        .timeline {
+            border-left: 2px solid var(--border-color);
+            padding-left: 25px;
+            margin-left: 10px;
+        }
+
+        .item {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            background-color: #ffffff;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--secondary-color);
+        }
+
+        .item-date {
+            font-size: 13px;
+            color: var(--primary-color);
+            font-weight: 600;
+            background-color: #eff6ff;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .item-subtitle {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .item-desc {
+            font-size: 13.5px;
+            text-align: justify;
+            color: var(--text-color);
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-pill {
+            background-color: var(--secondary-color);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>{{NAME}}</h1>
+            <div class="contact-info">
+                {{EMAIL_MARKUP}}
+                {{PHONE_MARKUP}}
+                {{LOCATION_MARKUP}}
+                {{LINKEDIN}}
+            </div>
+        </header>
+
+        {{OBJECTIVE_SECTION}}
+        {{EXPERIENCE_SECTION}}
+        {{EDUCATION_SECTION}}
+        {{SKILLS_SECTION}}
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bodyHtml = document.body.innerHTML;
+            
+            // This fallback is only needed if previewing raw HTML without backend.
+            if(bodyHtml.includes('{{EMAIL_MARKUP}}')) {
+                document.body.innerHTML = bodyHtml
+                    .replace('{{EMAIL_MARKUP}}', '<div class="contact-item"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg> {{EMAIL}}</div>')
+                    .replace('{{PHONE_MARKUP}}', '<div class="contact-item"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg> {{PHONE}}</div>')
+                    .replace('{{LOCATION_MARKUP}}', '<div class="contact-item"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg> {{LOCATION}}</div>');
+            }
+        });
+    </script>
+</body>
+</html>
